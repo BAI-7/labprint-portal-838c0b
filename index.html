@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>实验室打印 · LabPrint</title>
 <style>body{margin:0;background:#eef5f4;color:#173436;font:16px system-ui;display:grid;place-items:center;min-height:100svh}main{background:white;border-radius:24px;padding:36px;width:min(360px,74vw);box-shadow:0 20px 60px #18383312}small{color:#087665;font-weight:700;letter-spacing:2px}h1{font-size:28px;margin:16px 0}p{line-height:1.6;color:#506567}button,a{display:block;text-align:center;border:0;padding:14px;border-radius:12px;background:#096657;color:white;text-decoration:none;font:inherit;cursor:pointer}button{width:100%}[hidden]{display:none}button:disabled{opacity:.6}</style>
-<main><small>LABPRINT</small><h1>实验室打印</h1><p id="msg" role="status">正在查询最新打印地址…</p><a id="enter" href="https://turning-brook-parish-geology.trycloudflare.com" style="margin-bottom:12px">直接打开打印系统</a><button id="retry" disabled>正在检测…</button></main>
+<main><small>LABPRINT</small><h1>实验室打印</h1><p id="msg" role="status">正在查询最新打印地址…</p><a id="enter" href="https://7907b20d2fb420.app.lhr.life" style="margin-bottom:12px">直接打开打印系统</a><button id="retry" disabled>正在检测…</button></main>
 <script>
 const msg=document.querySelector('#msg'),enter=document.querySelector('#enter'),retry=document.querySelector('#retry');
 const saved=enter.origin;
@@ -12,7 +12,7 @@ async function check(){
   const r=await fetch('https://api.github.com/repos/BAI-7/labprint-838c0b1991?t='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal});
   if(r.ok){
    const current=(await r.json()).homepage;
-   if(/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(current)){
+   if(current===saved || /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(current)){
     url=new URL(current).origin;backup=false;
    }
   }
@@ -25,6 +25,7 @@ async function check(){
   img.onerror=()=>{clearTimeout(timeout);resolve(false)};
   img.src=url+'/static/online-v1.svg?t='+Date.now();
  });
+ if(!ok && url!==saved){enter.href=saved;msg.textContent="主线路暂时不可用，请点击上方按钮使用备用线路。";retry.disabled=false;retry.textContent="重新检测";return}
  if(ok){msg.textContent='打印服务在线，正在进入…';location.replace(url);return}
  msg.textContent=(backup?'未取到最新地址，备用地址也未通过检测。':'已取得最新地址，但浏览器未能加载检测图片。')+'可直接打开打印系统试试。';
  retry.disabled=false;retry.textContent='重新检测';
