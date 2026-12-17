@@ -12,7 +12,7 @@ async function check(){
   const r=await fetch('https://api.github.com/repos/BAI-7/labprint-838c0b1991?t='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal});
   if(r.ok){
    const current=(await r.json()).homepage;
-   if(/^https:\/\/(?:[a-z0-9-]+\.trycloudflare\.com|[a-z0-9-]+\.app\.lhr\.life)\/?$/.test(current)){
+   if(/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(current)){
     url=new URL(current).origin;backup=false;
    }
   }
